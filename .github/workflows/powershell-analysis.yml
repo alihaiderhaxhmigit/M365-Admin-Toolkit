@@ -1,0 +1,34 @@
+name: PowerShell Code Analysis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+
+      - name: Analyze PowerShell scripts
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path . -Filter *.ps1 -Recurse
+          $results = $files | ForEach-Object {
+              Invoke-ScriptAnalyzer -Path $_.FullName -Severity Error, Warning
+          }
+
+          if ($results) {
+              $results | Format-Table -AutoSize
+              exit 1
+          }
+
+          Write-Host "All PowerShell scripts passed analysis."
