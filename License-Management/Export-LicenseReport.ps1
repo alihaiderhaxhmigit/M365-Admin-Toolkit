@@ -3,9 +3,9 @@
 # Author: Ali Haider
 
 # Install Microsoft Graph module if required
-if (-not (Get-Module -ListAvailable Microsoft.Graph.Users)) {
-    Install-Module Microsoft.Graph.Users -Scope CurrentUser
-}
+Install-Module Microsoft.Graph.Identity.DirectoryManagement -Scope CurrentUser -Force
+
+Import-Module Microsoft.Graph.Identity.DirectoryManagement
 
 # Connect to Microsoft Graph
 Connect-MgGraph -Scopes "User.Read.All", "Organization.Read.All"
