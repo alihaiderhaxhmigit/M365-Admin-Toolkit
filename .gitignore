@@ -1,0 +1,20 @@
+# PowerShell temporary files
+*.tmp
+*.log
+*.bak
+
+# Exported reports
+*.csv
+*.xlsx
+*.json
+
+# Credentials and secrets
+.env
+*.pfx
+*.p12
+*.key
+secrets/
+
+# Editor files
+.vscode/
+*.code-workspace
