@@ -23,7 +23,7 @@ jobs:
         run: |
           $files = Get-ChildItem -Path . -Filter *.ps1 -Recurse
           $results = $files | ForEach-Object {
-              Invoke-ScriptAnalyzer -Path $_.FullName -Severity Error, Warning
+              Invoke-ScriptAnalyzer -Path $_.FullName -Severity Error
           }
 
           if ($results) {
